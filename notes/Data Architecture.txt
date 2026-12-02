@@ -1,0 +1,60 @@
+﻿2.b. Application Requirements & Data Architecture
+i. CRUD Operations for Each Entity
+The application implements complete Create, Read, Update, and Delete (CRUD) operations for all 4 system entities 1-3:
+Entity,Create (POST),Read (GET),Update (PUT/PATCH),Delete (DELETE)
+1. Model (Angel),"Add a new model with name, status, and wing qualification 2, 4.","View the full model roster or retrieve an individual model by id 2, 4.","Update model backstage status (e.g., Ready → On Runway) or edit details 2, 4.","Remove a model from the active roster (rejected if assigned to a scheduled cue) 2, 5."
+2. Wings (WingsSet),"Register a new wings piece with title, theme, and weight 2, 4.","View all wing pieces or filter by availability (is_assigned: false) 2, 4.","Modify collection theme, weight, or toggle the in-use assignment flag 2, 4.","Remove a retired wings piece from inventory 2, 4."
+3. Segment (RunwaySegment),"Schedule a new show act with title, musical guest, and sequence 2, 4.","List all runway segments in chronological show order 2, 4.","Update segment live status (Upcoming → Live → Done) or performer 2, 4.","Delete an upcoming segment from the show line-up 2, 4."
+4. Cue (RunwayLook),"Create a cue entry linking a Model, Segment, Wings, and walk order 2, 4.","View the full cue sheet or filter cues by a specific segment 2, 4.","Reorder walk queue positions or edit assigned wings 2, 4.","Cancel or remove an uncompleted cue entry from the schedule 2, 4."
+ii. Entity Specifications (4 Entities)
+The application exceeds the minimum requirement of 3 entities by defining 4 distinct, interdependent entities 2, 3, 6:
+* Angel (Supermodel)
+* id (int): Unique primary identifier 2.
+* name (str): Full name of the model (e.g., "Adriana Lima", "Gigi Hadid") 2.
+* status (str): Current backstage state (Ready, Dressing, On Runway, Finished) 2, 4.
+* experience_years (int): Seniority rating to determine walk readiness 2.
+* wings_qualified (bool): Certification flag confirming the model can safely carry heavy structural wings 2.
+* WingsSet (Couture Wings Inventory)
+* id (int): Unique primary identifier 2.
+* title (str): Design name (e.g., "Golden Archangel Wings", "Swarovski Peacock") 2.
+* weight_lbs (float): Weight of the structure in pounds 2.
+* theme_collection (str): Aesthetic theme (e.g., "Gilded Angels", "Neon Pink") 2.
+* is_assigned (bool): Availability indicator tracking whether the wings are currently worn 2.
+* RunwaySegment (Thematic Show Acts)
+* id (int): Unique primary identifier 2.
+* title (str): Segment title (e.g., "Act I: Gilded Angels", "Act II: Pink Streetwear") 2.
+* musical_artist (str): Performing musical guest (e.g., "Cher", "Tyla") 2.
+* order_sequence (int): Running order position in the show 2.
+* status (str): Segment state (Upcoming, Live, Done) 2, 4.
+* RunwayLook (Runway Cue Card)
+* id (int): Unique primary identifier 2.
+* segment_id (int): Foreign identifier referencing the associated RunwaySegment 2.
+* angel_id (int): Foreign identifier referencing the walking Angel 2.
+* wings_id (Optional[int]): Foreign identifier referencing the chosen WingsSet, or null for wingless looks 2.
+* walk_order (int): Appearance sequence within that specific segment 2.
+* walk_status (str): Cue progression status (Queued, Walking, Done) 2, 4, 7.
+iii. Database-Free Persistence Strategy (JSON / Dict Data Type)
+As required by the assignment guidelines, no external database engine (such as MySQL, PostgreSQL, or DynamoDB) is used 3, 5, 6. All persistent state is managed natively in the Python backend using in-memory dictionary structures initialized with hardcoded mock data 3, 5, 6:
+# data_store.py - In-memory state structure
+show_database = {
+    "angels": {
+        1: {"id": 1, "name": "Adriana Lima", "status": "Ready", "experience_years": 18, "wings_qualified": True},
+        2: {"id": 2, "name": "Gigi Hadid", "status": "Dressing", "experience_years": 8, "wings_qualified": True},
+        3: {"id": 3, "name": "Alex Consani", "status": "Ready", "experience_years": 2, "wings_qualified": False},
+    },
+    "wings": {
+        101: {"id": 101, "title": "Golden Archangel Wings", "weight_lbs": 32.5, "theme_collection": "Gilded Angels", "is_assigned": False},
+        102: {"id": 102, "title": "Feathered Butterfly", "weight_lbs": 14.0, "theme_collection": "Boho Chic", "is_assigned": False},
+    },
+    "segments": {
+        201: {"id": 201, "title": "Act I: Gilded Angels", "musical_artist": "Cher", "order_sequence": 1, "status": "Live"},
+        202: {"id": 202, "title": "Act II: VS Pink Streetwear", "musical_artist": "Tyla", "order_sequence": 2, "status": "Upcoming"},
+    },
+    "looks": {
+        501: {"id": 501, "segment_id": 201, "angel_id": 1, "wings_id": 101, "walk_order": 1, "walk_status": "Queued"},
+    }
+}
+* Storage & Lookup: Each entity collection is indexed by its integer primary key inside a Python dictionary, enabling \\(O(1)\\) lookup, creation, and deletion times 3.
+* State Mutation: When a frontend API request arrives (e.g., adding an Angel or dispatching a look), the Python backend directly mutates the in-memory dictionary and returns the updated entity in the JSON response 3, 7.
+* Optional File Synchronization: To prevent accidental data loss between server restarts while remaining strictly free of external database services, helper functions read from and flush the dictionary state to a local show_state.json file on disk 3.
+🎨 Next, we can draft 2.b.iv (Feature Table with the multi-entity transaction and the frontend UI layout sketch).

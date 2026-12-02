@@ -1,0 +1,18 @@
+﻿Here is the draft for 2.b.iv (Features Table and Frontend Sketch):
+2.b.iv. Application Architecture & UI Layout
+1. Table of Features
+The table below specifies the features supported by the application, including single-entity CRUD operations and multi-entity coordination features that involve two or more entities in the backend:
+Feature,Description,Entity involved
+Manage Models,"Allows backstage managers to create, view, edit, and remove models from the backstage roster, including toggling their wing qualification and current readiness status (Ready, Dressing, On Runway, Finished).",Angel
+Manage Wings Inventory,"Provides wardrobe handlers with full CRUD capabilities to catalog wings pieces, record structural weight (lbs), assign theme collections, and track active use.",WingsSet
+Schedule Runway Acts,"Enables the show director to schedule, edit, reorder, or cancel show segments, tracking musical performers and segment states (Upcoming, Live, Done).",RunwaySegment
+Configure Runway Cues,Lets production assistants build cue cards assigning a model to a specific segment with an optional wings set and walking order number.,RunwayLook
+Dispatch Model to Runway (Multi-Entity),"A one-click dispatch action that validates three system rules simultaneously before sending an Angel to the runway: 1. Checks if the assigned RunwaySegment is currently Live. 2. Verifies that the selected WingsSet is not currently in use by someone else. 3. Confirms the Angel holds wings_qualified == True if wearing wings. If checks pass, it atomically updates RunwayLook to Walking, sets Angel to On Runway, and marks WingsSet as In Use.","RunwayLook, Angel, WingsSet, RunwaySegment"
+Complete Runway Walk (Multi-Entity),"Marks an active walk as complete, automatically updating the RunwayLook to Done, switching the Angel status to Finished, and immediately setting the WingsSet assignment status back to Available for subsequent segments.","RunwayLook, Angel, WingsSet"
+Reset Live Show Session,Clears transient runtime modifications and resets all backend dictionaries to the default starting mock data for rehearsals and grading demos.,"Angel, WingsSet, RunwaySegment, RunwayLook"
+UI Component Breakdown for the 3-Day Scope
+1. Header Bar: Displays the currently active runway act, the performing artist, and the one-click session reset button.
+2. Navigation Tabs: Lets the user switch between the Live Cue Board (the operational view) and straightforward CRUD management tables for Angels, Wings, and Segments.
+3. Card-Based Cue Board: Displays cue cards showing the linked Model, Wings, and Status badge. Clicking [ 🚀 DISPATCH ] triggers the multi-entity backend endpoint, flashing green on success or showing a warning modal if validation fails (e.g., model not qualified for wings).
+4. Quick Status Drawer: A compact live summary giving the director instant visibility into backstage readiness.
+Would you like to draft Question 2.c (Use Case Diagram, identifying actors, main use cases, and connections) next to finish all requirements?

@@ -1,0 +1,13 @@
+﻿Functional Requirements (FR)
+* FR-1: Model Management The system allows users to view, add, edit, and delete models. Each model record includes their name, backstage status (Ready, Dressing, On Runway, Finished), and whether they are qualified to wear wings.
+* FR-2: Wings Inventory The system allows users to view, add, edit, and delete wings sets. Each entry tracks the wing name, collection theme, weight, and whether it is currently in use.
+* FR-3: Segment Scheduling The system allows users to view, add, edit, and delete runway segments. Each segment records the act title, performer name, sequence number, and status (Upcoming, Live, Done).
+* FR-4: Runway Cue Assignment The system allows users to view, create, edit, and delete runway cues. Each cue pairs a model with a segment, an optional wings set, and a walking order number.
+* FR-5: Runway Dispatch Check (Multi-Entity Action) The system provides a one-click button to send a model to the runway. Before updating, it checks that the segment is Live, the wings are free, and the model is wing-qualified. If checks pass, it marks the cue as Walking, the model as On Runway, and the wings as In Use.
+* FR-6: Cue Completion The system allows users to mark a walk as finished with one click, which updates the model to Finished and frees up the wings set so it can be used in later segments.
+Non-Functional Requirements (NFR)
+* NFR-1: Technical Stack The application must use a React with Vite frontend and a Python backend, using in-memory data structures (dictionaries or lists) without an external database.
+* NFR-2: Response Time All basic operations (loading lists, adding items, updating status) must respond within under 300 ms to ensure smooth backstage operations.
+* NFR-3: Visual Clarity The user interface must be clean, simple to navigate on a laptop screen, and use clear status badges (e.g., green for Ready, pink for Live, gray for Finished).
+* NFR-4: Data Safety The backend must prevent broken references (for example, rejecting the deletion of a model or wing set that is currently assigned to a scheduled cue).
+* NFR-5: Session Reset The system must provide an easy way to reset all mock data back to its default starting values for testing and grading demonstrations.

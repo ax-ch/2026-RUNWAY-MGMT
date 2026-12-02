@@ -1,0 +1,51 @@
+﻿Here is a fun, pop-culture-infused concept designed around the Victoria's Secret Fashion Show universe, specifically scoped for your assignment constraints (React + Python, no database / in-memory store, 4 entities with full CRUD, and a multi-entity transaction).
+🪽 Victoria’s Secret Fashion Show: Backstage Runway Director & Runway War Room
+The Pitch & Problem Statement
+Every year, the Victoria’s Secret Fashion Show is an intense, high-stakes live event. Backstage, the production team has mere seconds between segments ("Pink", "Boho Chic", "Gilded Angels") to swap custom wings, dress top Supermodels, coordinate guest music performers (e.g., Cher, Taylor Swift), and ensure that no two models walk in conflicting outfits or unverified wings.
+Why No Database Logically Makes Sense
+This is an ephemeral live show-runner console / backstage war room. The entire app lives for the duration of the 60-minute live runway production. The backstage crew coordinates rapid changes in real-time, monitors wing weight limits, and cues runway walks in-memory. Once the finale curtain closes, the show state is cleared or exported as a show run-sheet.
+The 4 Entities (Full CRUD)
+Each entity can be represented in your Python backend as an in-memory dictionary/list:
+* Angel (Supermodel)
+* id: Unique identifier (int)
+* name: Model name (e.g., Adriana Lima, Gigi Hadid, Candice Swanepoel)
+* status: Backstage / In-Hair-Makeup / On-Deck / On-Runway / Finished
+* experience_years: Seniority rating
+* wings_qualified: Boolean (certified to carry heavy wing structures)
+* WingsSet (Custom Wings & Couture Pieces)
+* id: Unique identifier (int)
+* title: Name of the set (e.g., Swarovski Crystal Peacock, Golden Archangel Wings, Feathered Butterfly)
+* weight_lbs: Weight in pounds (e.g., 15 lbs to 45 lbs)
+* theme_collection: Associated aesthetic theme (e.g., Gilded Angels, Floral Fantasy, Neon Pink)
+* is_assigned: Boolean (whether it is currently held by an Angel)
+* RunwaySegment (Show Order / Thematic Acts)
+* id: Unique identifier (int)
+* title: Segment name (e.g., Act I: Gilded Angels, Act II: VS Pink Streetwear, Act III: The Finale)
+* musical_artist: Performing live musical guest (e.g., Cher, The Weeknd, Tyla)
+* order_sequence: 1, 2, 3...
+* status: Upcoming / Active-Live / Completed
+* RunwayLook (The Outfit Booking & Cue Card)
+* id: Unique identifier (int)
+* segment_id: Foreign key linking to RunwaySegment
+* angel_id: Foreign key linking to Angel
+* wings_id: Foreign key linking to WingsSet (or None for wingless looks)
+* walk_order: Queue position within that segment
+* walk_status: Queued / Strutting / Walk-Complete
+The Multi-Entity Transaction Feature: "Clear & Deploy Angel to Runway"
+This feature touches and validates across multiple entities in a single backend call (POST /api/runway-looks/dispatch/{look_id}):
+* Validation Checks:
+* Checks if the RunwaySegment is currently Active-Live.
+* Checks if the selected WingsSet requires wings_qualified == True on the Angel.
+* Verifies that the WingsSet is not already assigned to another active model in this segment.
+* State Updates Across Entities:
+* Updates RunwayLook.walk_status from Queued → Strutting.
+* Updates Angel.status to On-Runway.
+* Sets WingsSet.is_assigned to True.
+* Once the walk ends, Angel.status flips to Finished, and the WingsSet becomes unassigned (False) for reuse.
+Assignment Deliverables Alignment
+Assignment Requirement,Implementation for VS Backstage Director
+Tech Stack,"Frontend: React + Vite (glamorous hot pink/black runway theme, drag-and-drop look cards). Backend: Python (FastAPI/Flask) holding state in angels, wings, segments, and looks dictionaries."
+No Database,Pure in-memory Python state or read/write to a local show_state.json file.
+4 Entities with CRUD,"Full Create, Read, Update, and Delete endpoints for Angels, Wings, Segments, and Runway Looks."
+Multi-Entity Action,"Deploying a look validates the Angel qualification, reserves the Wings, cues the Look, and updates the active Segment queue."
+Actors,"1. Show Director (manages segments, performers, finale order). 2. Backstage Stylist / Wardrobe Lead (assigns wings, dresses models, approves walk readiness)."
