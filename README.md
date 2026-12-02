@@ -1,4 +1,4 @@
-# Victoria's Secret — Backstage Runway Director & War Room
+# Victoria's Secret Inspired Runway Management
 
 Full-stack backstage operations application built with **React + Vite** (Frontend) and **Python + FastAPI** (Backend, in-memory store, HTTP JSON API).
 
