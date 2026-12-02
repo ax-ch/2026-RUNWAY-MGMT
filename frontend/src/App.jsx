@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  Sparkles,
   RotateCcw,
   Plus,
   Search,
@@ -185,20 +184,15 @@ export default function App() {
       <div className="app-shell">
         {/* Persistent Top Header */}
         <header className="top-header">
+          <div className="top-inspired brand-serif">Victoria&apos;s Secret (inspired)</div>
           <div className="header-row">
             <div className="brand-title">
-              <div className="brand-badge">
-                <Sparkles size={20} />
-              </div>
-              <div>
-                <h1 className="brand-serif">VS Backstage Runway Director</h1>
-                <div className="brand-subtitle">Victoria&apos;s Secret Live War Room</div>
-              </div>
+              <h1 className="brand-serif">Backstage Runway Management</h1>
             </div>
 
             <div className="header-actions">
               <span className="crew-pill">
-                <UserCheck size={15} color="#f9b4d0" />
+                <UserCheck size={15} color="#a84b73" />
                 {user.full_name} · {user.role}
               </span>
               <button className="btn btn-secondary btn-sm" onClick={() => setShowResetModal(true)}>
@@ -209,20 +203,29 @@ export default function App() {
               </button>
             </div>
           </div>
-
-          {liveSegment && (
-            <div className="act-banner">
-              <div>
-                <strong>Current Act:</strong> {liveSegment.title} &nbsp;|&nbsp;{" "}
-                <strong>Musical Guest:</strong>{" "}
-                <span className="gold-text">{liveSegment.musical_artist}</span>
-              </div>
-              <span className={badgeClass(liveSegment.status)}>
-                Segment Status: {liveSegment.status}
-              </span>
-            </div>
-          )}
         </header>
+
+        {/* Standalone Current Act Widget */}
+        {liveSegment && (
+          <div className="act-banner">
+            <div>
+              <strong>Current Act:</strong> {liveSegment.title} &nbsp;|&nbsp;{" "}
+              <strong>Musical Guest:</strong>{" "}
+              <span className="gold-text">{liveSegment.musical_artist}</span>
+            </div>
+            <span
+              style={{
+                color: "var(--status-live)",
+                fontWeight: 700,
+                fontSize: "0.85rem",
+                letterSpacing: "0.06em",
+                textTransform: "uppercase",
+              }}
+            >
+              {liveSegment.status}
+            </span>
+          </div>
+        )}
 
         {/* Navigation Tabs */}
         <nav className="nav-tabs">
