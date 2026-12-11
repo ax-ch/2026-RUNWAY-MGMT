@@ -3,7 +3,7 @@ import { api } from "../api";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export default function LoginScreen({ onAuthenticated }) {
+export default function LoginScreen({ onAuthenticated, onShowTeam }) {
   const [crewId, setCrewId] = useState("");
   const [passcode, setPasscode] = useState("");
   const [loginRole, setLoginRole] = useState("Show Director");
@@ -196,6 +196,14 @@ export default function LoginScreen({ onAuthenticated }) {
               </button>
             </form>
           </div>
+
+          {onShowTeam && (
+            <div className="login-team-link">
+              <button type="button" className="btn btn-secondary btn-sm" onClick={onShowTeam}>
+                Meet the team
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>

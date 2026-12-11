@@ -12,11 +12,13 @@ import {
   Calendar,
   LayoutList,
   LogOut,
+  Users,
 } from "lucide-react";
 import { api } from "./api";
 import LoginScreen from "./components/LoginScreen";
 import DispatchModal from "./components/DispatchModal";
 import ResetModal from "./components/ResetModal";
+import TeamPage from "./components/TeamPage";
 import { AngelModal, WingsModal, SegmentModal, CueModal } from "./components/EntityModals";
 
 function badgeClass(status) {
@@ -26,6 +28,7 @@ function badgeClass(status) {
 
 export default function App() {
   const [user, setUser] = useState(null);
+  const [showPublicTeam, setShowPublicTeam] = useState(false);
   const [activeTab, setActiveTab] = useState("cues"); // cues | angels | wings | segments
 
   const [angels, setAngels] = useState([]);
@@ -175,7 +178,22 @@ export default function App() {
   };
 
   if (!user) {
-    return <LoginScreen onAuthenticated={setUser} />;
+    if (showPublicTeam) {
+      return (
+        <div>
+          <div className="vs-stripe-bar" />
+          <div className="app-shell">
+            <TeamPage onBack={() => setShowPublicTeam(false)} />
+          </div>
+        </div>
+      );
+    }
+    return (
+      <LoginScreen
+        onAuthenticated={setUser}
+        onShowTeam={() => setShowPublicTeam(true)}
+      />
+    );
   }
 
   return (
@@ -253,7 +271,16 @@ export default function App() {
           >
             <Calendar size={16} /> Segments
           </button>
+          <button
+            className={`tab-btn ${activeTab === "team" ? "active" : ""}`}
+            onClick={() => handleTabChange("team")}
+          >
+            <Users size={16} /> Our Team
+          </button>
         </nav>
+
+        {/* TAB 5: TEAM / MEMBER PROFILES (Assignment 12) */}
+        {activeTab === "team" && <TeamPage />}
 
         {/* TAB 1: LIVE CUE BOARD (SCREEN 2) */}
         {activeTab === "cues" && (

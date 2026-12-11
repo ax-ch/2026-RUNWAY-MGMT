@@ -702,3 +702,87 @@ h1, h2, h3, .font-display {
     width: 100%;
   }
 }
+
+/* ===== Team / Member Profiles Page ===== */
+.team-page {
+  padding: 8px 0 24px;
+}
+
+.team-back {
+  margin-bottom: 20px;
+}
+
+.team-intro {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.team-intro h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--vs-white);
+  margin-bottom: 6px;
+}
+
+.team-intro p {
+  color: var(--vs-muted);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.team-card {
+  background: var(--vs-velvet);
+  border: 1px solid var(--vs-border);
+  border-top: 3px solid var(--vs-pink);
+  border-radius: 14px;
+  padding: 28px 20px 24px;
+  text-align: center;
+}
+
+.team-avatar {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 16px;
+  display: block;
+  border: 3px solid var(--vs-velvet-elevated);
+  box-shadow: 0 0 0 2px var(--vs-gold);
+}
+
+.team-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--vs-velvet-elevated);
+  color: var(--vs-pink);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.team-name {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.team-nim {
+  color: var(--vs-gold);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.team-role {
+  color: var(--vs-muted);
+  font-size: 0.92rem;
+}
+
+.login-team-link {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
