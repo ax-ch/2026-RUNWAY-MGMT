@@ -1,5 +1,3 @@
-<img width="1851" height="1198" alt="image" src="https://github.com/user-attachments/assets/5f68a66d-4748-4e13-a52a-b2499fe3eb8e" /># Victoria's Secret Inspired Runway Management
-
 Full-stack backstage operations application built with **React + Vite** (Frontend) and **Python + FastAPI** (Backend, in-memory store, HTTP JSON API).
 
 ## Project Structure
