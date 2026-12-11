@@ -1,3 +1,5 @@
+# Victoria's Secret Inspired Backstage Runway Management
+
 Full-stack backstage operations application built with **React + Vite** (Frontend) and **Python + FastAPI** (Backend, in-memory store, HTTP JSON API).
 
 ## Project Structure
