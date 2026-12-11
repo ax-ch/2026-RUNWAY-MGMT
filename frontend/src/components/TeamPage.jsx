@@ -3,8 +3,8 @@ import { ArrowLeft } from "lucide-react";
 
 const MEMBERS = [
   { name: "Amalina Mukhsis", nim: "103012340448", photo: "" },
-  { name: "Muhammad Rayhan Zaky", nim: "103012440016", photo: "" },
   { name: "Axella Negyacahya Hartono", nim: "103012440018", photo: "" },
+  { name: "Muhammad Rayhan Zaky", nim: "103012440020", photo: "" },
   { name: "Anita Wahyuningsih Mardiana", nim: "103012440022", photo: "" },
 ];
 
