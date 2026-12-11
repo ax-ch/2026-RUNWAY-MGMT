@@ -2,10 +2,10 @@ import React from "react";
 import { ArrowLeft } from "lucide-react";
 
 const MEMBERS = [
-  { name: "A", nim: "p", photo: "" },
-  { name: "B", nim: "q", photo: "" },
-  { name: "C", nim: "r", photo: "" },
-  { name: "D", nim: "s", photo: "" },
+  { name: "Amalina Mukhsis", nim: "103012340448", photo: "" },
+  { name: "Muhammad Rayhan Zaky", nim: "103012440016", photo: "" },
+  { name: "Axella Negyacahya Hartono", nim: "103012440018", photo: "" },
+  { name: "Anita Wahyuningsih Mardiana", nim: "103012440022", photo: "" },
 ];
 
 const GROUP_NAME = "Group 7";
