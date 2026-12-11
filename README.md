@@ -22,8 +22,14 @@ npm run dev
 
 Open `http://localhost:5173` in your browser. Vite proxies `/api/*` requests to `http://127.0.0.1:8000`. If no backend is running, the frontend automatically falls back to a client-side `localStorage` store (`src/mockBackend.js`) seeded with the starting show data.
 
-## Visit through Vercel
-Visit this link: https://2026-runway-mgmt-tau.vercel.app
+## Live Deployment (Vercel)
+- **Live URL:** https://2026-runway-mgmt-tau.vercel.app
+- **Root Directory:** `frontend`
+- **Framework Preset:** `Vite`
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
+
+When deployed standalone on Vercel (without `VITE_API_BASE`), all authentication, CRUD, dispatch, and reset features run in-browser via `localStorage`. Member profiles are rendered in `frontend/src/components/TeamPage.jsx` (accessible from both the login screen and the **Our Team** tab).
 
 ## Demo Crew Credentials
 | Crew ID | Email | Role | Passcode |
