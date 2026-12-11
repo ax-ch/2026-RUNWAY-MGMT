@@ -1,4 +1,4 @@
-# Victoria's Secret Inspired Runway Management
+<img width="1851" height="1198" alt="image" src="https://github.com/user-attachments/assets/5f68a66d-4748-4e13-a52a-b2499fe3eb8e" /># Victoria's Secret Inspired Runway Management
 
 Full-stack backstage operations application built with **React + Vite** (Frontend) and **Python + FastAPI** (Backend, in-memory store, HTTP JSON API).
 
@@ -24,13 +24,8 @@ npm run dev
 
 Open `http://localhost:5173` in your browser. Vite proxies `/api/*` requests to `http://127.0.0.1:8000`. If no backend is running, the frontend automatically falls back to a client-side `localStorage` store (`src/mockBackend.js`) seeded with the starting show data.
 
-## Deploying Frontend to Vercel
-- **Root Directory:** `frontend`
-- **Framework Preset:** `Vite`
-- **Build Command:** `npm run build`
-- **Output Directory:** `dist`
-
-When deployed standalone on Vercel (without `VITE_API_BASE`), all authentication, CRUD, dispatch, and reset features run in-browser via `localStorage`. Member profiles are rendered in `frontend/src/components/TeamPage.jsx` (accessible from both the login screen and the **Our Team** tab).
+## Visit through Vercel
+Visit this link: https://2026-runway-mgmt-tau.vercel.app
 
 ## Demo Crew Credentials
 | Crew ID | Email | Role | Passcode |
