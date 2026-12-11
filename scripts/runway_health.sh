@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Victoria's Secret — Backstage Runway Director & War Room
-# Question 3: Simple Linux Health & Environment Check Bash Script
+# Victoria's Secret Inspired Backstage Runway Management
+# Simple Linux Health & Environment Check Bash Script
 # ==============================================================================
 
 set -euo pipefail
