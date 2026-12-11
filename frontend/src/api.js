@@ -1,13 +1,39 @@
-const API_BASE = import.meta.env.VITE_API_BASE || "";
+import { mockApi } from "./mockBackend";
 
-async function request(path, options = {}) {
-  const res = await fetch(`${API_BASE}${path}`, {
-    headers: {
-      "Content-Type": "application/json",
-      ...(options.headers || {}),
-    },
-    ...options,
-  });
+const API_BASE = import.meta.env.VITE_API_BASE || "";
+const FALLBACK_STATUSES = new Set([404, 405, 500, 502, 503, 504]);
+
+let useLocalFallback = false;
+
+async function request(path, options = {}, fallbackFn) {
+  if (useLocalFallback && fallbackFn) {
+    return fallbackFn();
+  }
+
+  let res;
+  try {
+    res = await fetch(`${API_BASE}${path}`, {
+      headers: {
+        "Content-Type": "application/json",
+        ...(options.headers || {}),
+      },
+      ...options,
+    });
+  } catch (err) {
+    if (!API_BASE && fallbackFn) {
+      useLocalFallback = true;
+      return fallbackFn();
+    }
+    throw err;
+  }
+
+  const contentType = res.headers.get("content-type") || "";
+  const isJson = contentType.includes("application/json");
+
+  if (!isJson && !API_BASE && FALLBACK_STATUSES.has(res.status) && fallbackFn) {
+    useLocalFallback = true;
+    return fallbackFn();
+  }
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
@@ -19,47 +45,107 @@ async function request(path, options = {}) {
 export const api = {
   // Auth
   login: (payload) =>
-    request("/api/auth/login", { method: "POST", body: JSON.stringify(payload) }),
+    request(
+      "/api/auth/login",
+      { method: "POST", body: JSON.stringify(payload) },
+      () => mockApi.login(payload)
+    ),
   register: (payload) =>
-    request("/api/auth/register", { method: "POST", body: JSON.stringify(payload) }),
+    request(
+      "/api/auth/register",
+      { method: "POST", body: JSON.stringify(payload) },
+      () => mockApi.register(payload)
+    ),
 
   // Angels
-  getAngels: () => request("/api/angels"),
+  getAngels: () => request("/api/angels", {}, () => mockApi.getAngels()),
   createAngel: (payload) =>
-    request("/api/angels", { method: "POST", body: JSON.stringify(payload) }),
+    request(
+      "/api/angels",
+      { method: "POST", body: JSON.stringify(payload) },
+      () => mockApi.createAngel(payload)
+    ),
   updateAngel: (id, payload) =>
-    request(`/api/angels/${id}`, { method: "PUT", body: JSON.stringify(payload) }),
-  deleteAngel: (id) => request(`/api/angels/${id}`, { method: "DELETE" }),
+    request(
+      `/api/angels/${id}`,
+      { method: "PUT", body: JSON.stringify(payload) },
+      () => mockApi.updateAngel(id, payload)
+    ),
+  deleteAngel: (id) =>
+    request(`/api/angels/${id}`, { method: "DELETE" }, () => mockApi.deleteAngel(id)),
 
   // Wings
-  getWings: () => request("/api/wings"),
+  getWings: () => request("/api/wings", {}, () => mockApi.getWings()),
   createWings: (payload) =>
-    request("/api/wings", { method: "POST", body: JSON.stringify(payload) }),
+    request(
+      "/api/wings",
+      { method: "POST", body: JSON.stringify(payload) },
+      () => mockApi.createWings(payload)
+    ),
   updateWings: (id, payload) =>
-    request(`/api/wings/${id}`, { method: "PUT", body: JSON.stringify(payload) }),
-  deleteWings: (id) => request(`/api/wings/${id}`, { method: "DELETE" }),
+    request(
+      `/api/wings/${id}`,
+      { method: "PUT", body: JSON.stringify(payload) },
+      () => mockApi.updateWings(id, payload)
+    ),
+  deleteWings: (id) =>
+    request(`/api/wings/${id}`, { method: "DELETE" }, () => mockApi.deleteWings(id)),
 
   // Segments
-  getSegments: () => request("/api/segments"),
+  getSegments: () => request("/api/segments", {}, () => mockApi.getSegments()),
   createSegment: (payload) =>
-    request("/api/segments", { method: "POST", body: JSON.stringify(payload) }),
+    request(
+      "/api/segments",
+      { method: "POST", body: JSON.stringify(payload) },
+      () => mockApi.createSegment(payload)
+    ),
   updateSegment: (id, payload) =>
-    request(`/api/segments/${id}`, { method: "PUT", body: JSON.stringify(payload) }),
-  deleteSegment: (id) => request(`/api/segments/${id}`, { method: "DELETE" }),
+    request(
+      `/api/segments/${id}`,
+      { method: "PUT", body: JSON.stringify(payload) },
+      () => mockApi.updateSegment(id, payload)
+    ),
+  deleteSegment: (id) =>
+    request(
+      `/api/segments/${id}`,
+      { method: "DELETE" },
+      () => mockApi.deleteSegment(id)
+    ),
 
   // Looks / Cues
-  getLooks: () => request("/api/looks"),
+  getLooks: () => request("/api/looks", {}, () => mockApi.getLooks()),
   createLook: (payload) =>
-    request("/api/looks", { method: "POST", body: JSON.stringify(payload) }),
+    request(
+      "/api/looks",
+      { method: "POST", body: JSON.stringify(payload) },
+      () => mockApi.createLook(payload)
+    ),
   updateLook: (id, payload) =>
-    request(`/api/looks/${id}`, { method: "PUT", body: JSON.stringify(payload) }),
-  deleteLook: (id) => request(`/api/looks/${id}`, { method: "DELETE" }),
+    request(
+      `/api/looks/${id}`,
+      { method: "PUT", body: JSON.stringify(payload) },
+      () => mockApi.updateLook(id, payload)
+    ),
+  deleteLook: (id) =>
+    request(`/api/looks/${id}`, { method: "DELETE" }, () => mockApi.deleteLook(id)),
 
   // Multi-Entity Dispatch & Complete
-  checkDispatch: (id) => request(`/api/looks/${id}/dispatch-check`),
-  dispatchLook: (id) => request(`/api/looks/${id}/dispatch`, { method: "POST" }),
-  completeLook: (id) => request(`/api/looks/${id}/complete`, { method: "POST" }),
+  checkDispatch: (id) =>
+    request(`/api/looks/${id}/dispatch-check`, {}, () => mockApi.checkDispatch(id)),
+  dispatchLook: (id) =>
+    request(
+      `/api/looks/${id}/dispatch`,
+      { method: "POST" },
+      () => mockApi.dispatchLook(id)
+    ),
+  completeLook: (id) =>
+    request(
+      `/api/looks/${id}/complete`,
+      { method: "POST" },
+      () => mockApi.completeLook(id)
+    ),
 
   // Session
-  resetSession: () => request("/api/session/reset", { method: "POST" }),
+  resetSession: () =>
+    request("/api/session/reset", { method: "POST" }, () => mockApi.resetSession()),
 };

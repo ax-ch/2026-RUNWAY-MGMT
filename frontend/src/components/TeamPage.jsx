@@ -1,17 +1,14 @@
 import React from "react";
 import { ArrowLeft } from "lucide-react";
 
-// ✏️ EDIT THIS LIST with your real group members.
-// For photos: put images in frontend/public/team/ (e.g. public/team/andi.jpg)
-// and set photo: "/team/andi.jpg". Leave photo empty to show initials instead.
 const MEMBERS = [
-  { name: "Amalina Mukhsis", nim: "103012340448", photo: "" },
-  { name: "Muhammad Rayhan Zaky", nim: "103012440016", photo: "" },
-  { name: "Axella Negyacahya Hartono", nim: "103012440018", photo: "" },
-  { name: "Anita Wahyuningsih Mardiana", nim: "103012440022", photo: "" },
+  { name: "A", nim: "p", photo: "" },
+  { name: "B", nim: "q", photo: "" },
+  { name: "C", nim: "r", photo: "" },
+  { name: "D", nim: "s", photo: "" },
 ];
 
-const GROUP_NAME = "Group X";
+const GROUP_NAME = "Group 7";
 const COURSE = "Cloud and Distributed Computing";
 
 function initials(name) {
@@ -51,7 +48,6 @@ export default function TeamPage({ onBack }) {
             )}
             <h3 className="team-name">{m.name}</h3>
             <p className="team-nim">{m.nim}</p>
-            <p className="team-role">{m.role}</p>
           </article>
         ))}
       </div>
