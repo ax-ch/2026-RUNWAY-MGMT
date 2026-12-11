@@ -5,10 +5,10 @@ import { ArrowLeft } from "lucide-react";
 // For photos: put images in frontend/public/team/ (e.g. public/team/andi.jpg)
 // and set photo: "/team/andi.jpg". Leave photo empty to show initials instead.
 const MEMBERS = [
-  { name: "Amalina Mukhsis", nim: "103012340448", role: "Project Lead & Backend", photo: "" },
-  { name: "Muhammad Rayhan Zaky", nim: "103012440016", role: "Frontend Developer", photo: "" },
-  { name: "Axella Negyacahya Hartono", nim: "103012440018", role: "UI/UX Designer", photo: "" },
-  { name: "Anita Wahyuningsih Mardiana", nim: "103012440022", role: "Cloud Deployment", photo: "" },
+  { name: "Amalina Mukhsis", nim: "103012340448", photo: "" },
+  { name: "Muhammad Rayhan Zaky", nim: "103012440016", photo: "" },
+  { name: "Axella Negyacahya Hartono", nim: "103012440018", photo: "" },
+  { name: "Anita Wahyuningsih Mardiana", nim: "103012440022", photo: "" },
 ];
 
 const GROUP_NAME = "Group X";
