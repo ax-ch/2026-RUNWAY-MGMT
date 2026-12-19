@@ -8,7 +8,7 @@ Full-stack backstage operations application built with **React + Vite** (Fronten
 - `docs/` — Assignment design specification table & Twelve-Factor documentation (`docs/TWELVE_FACTOR.md`)
 - `scripts/` — Helper scripts (`runway_health.sh`)
 
-## Twelve-Factor App Principles Applied (Assignment 3)
+## Twelve-Factor App Principles
 1. **Codebase:** One codebase tracked in Git (`https://github.com/ax-ch/2026-RUNWAY-MGMT.git`), deployed across local development and Vercel production environments.
 2. **Dependencies:** Explicitly declared and isolated:
    - **Backend (Python):** Pinned in `backend/requirements.txt` (for `venv`/`pip`) and declared in `backend/conda.yml` (for Conda), isolated in a dedicated environment.
