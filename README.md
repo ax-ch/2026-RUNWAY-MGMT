@@ -3,22 +3,52 @@
 Full-stack backstage operations application built with **React + Vite** (Frontend) and **Python + FastAPI** (Backend, in-memory store, HTTP JSON API).
 
 ## Project Structure
-- `backend/` — FastAPI server (`main.py`, `data_store.py`, `models.py`, `requirements.txt`)
-- `frontend/` — React + Vite UI (`src/App.jsx`, `src/api.js`, `src/mockBackend.js`, `src/components/*`, `src/index.css`)
-- `docs/` — Assignment 11-1 design specification table & documentation
+- `backend/` — FastAPI server (`config.py`, `main.py`, `data_store.py`, `models.py`, `requirements.txt`, `conda.yml`, `.env.example`)
+- `frontend/` — React + Vite UI (`package.json`, `package-lock.json`, `vite.config.js`, `.env.example`, `src/*`)
+- `docs/` — Assignment design specification table & Twelve-Factor documentation (`docs/TWELVE_FACTOR.md`)
 - `scripts/` — Helper scripts (`runway_health.sh`)
+
+## GitHub Repository
+- **URL:** https://github.com/ax-ch/2026-RUNWAY-MGMT
+
+## Twelve-Factor App Principles Applied (Assignment 3)
+1. **Codebase:** One codebase tracked in Git (`https://github.com/ax-ch/2026-RUNWAY-MGMT.git`), deployed across local development and Vercel production environments.
+2. **Dependencies:** Explicitly declared and isolated:
+   - **Backend (Python):** Pinned in `backend/requirements.txt` (for `venv`/`pip`) and declared in `backend/conda.yml` (for Conda), isolated in a dedicated environment.
+   - **Frontend (JavaScript/React):** Declared in `frontend/package.json` and locked in `frontend/package-lock.json`.
+3. **Config (Development Configuration):** Stored in environment variables rather than hardcoded in source files:
+   - **Backend:** Loaded via `backend/config.py` using `python-dotenv` from `backend/.env` (template: `backend/.env.example`).
+   - **Frontend:** Loaded via Vite `loadEnv` in `frontend/vite.config.js` and `import.meta.env` in `frontend/src/api.js` from `frontend/.env` (template: `frontend/.env.example`).
+   - `.env` and `.env.local` are excluded via `.gitignore` so environment-specific secrets and configs are never committed.
+
+See [docs/TWELVE_FACTOR.md](docs/TWELVE_FACTOR.md) for the full breakdown of each principle and variable.
 
 ## Running Locally
 
 ### 1. Start the Python Backend (Port 8000, Optional)
+Using `venv` + `pip`:
 ```powershell
 cd backend
-.\.venv\Scripts\uvicorn main:app --reload --port 8000
+Copy-Item .env.example .env
+python -m venv .venv
+.\.venv\Scripts\pip install -r requirements.txt
+.\.venv\Scripts\python main.py
+```
+
+Or using **Conda** (`conda.yml`):
+```powershell
+cd backend
+Copy-Item .env.example .env
+conda env create --file=conda.yml
+conda activate runway-mgmt
+python main.py
 ```
 
 ### 2. Start the React + Vite Frontend (Port 5173)
 ```powershell
 cd frontend
+Copy-Item .env.example .env
+npm install
 npm run dev
 ```
 

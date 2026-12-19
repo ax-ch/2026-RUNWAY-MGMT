@@ -1,0 +1,12 @@
+name: runway-mgmt
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python==3.13.1
+  - pip
+  - pip:
+      - fastapi==0.165.0
+      - uvicorn[standard]==0.55.0
+      - pydantic==2.14.4
+      - python-dotenv==1.2.4

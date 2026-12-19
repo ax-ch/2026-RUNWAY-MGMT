@@ -4,6 +4,7 @@ from typing import Any, Dict, List
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
+from config import settings
 from data_store import next_id, reset_database, show_database
 from models import (
     AngelCreate,
@@ -19,14 +20,15 @@ from models import (
 )
 
 app = FastAPI(
-    title="Victoria's Secret Runway Director API",
-    description="In-memory backstage runway war-room backend",
-    version="1.0.0",
+    title=settings.app_name,
+    description=settings.app_description,
+    version=settings.app_version,
+    debug=settings.debug,
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=settings.cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -35,7 +37,12 @@ app.add_middleware(
 
 @app.get("/api/health")
 def health_check() -> Dict[str, str]:
-    return {"status": "ok", "service": "vs-runway-director"}
+    return {
+        "status": "ok",
+        "service": "vs-runway-director",
+        "environment": settings.app_env,
+        "version": settings.app_version,
+    }
 
 
 # ---------------- AUTH (CREW VALIDATION) ----------------
@@ -82,10 +89,10 @@ def register(payload: RegisterRequest) -> Dict[str, Any]:
             status_code=400,
             detail="Please enter a valid email address containing '@' and a domain.",
         )
-    if len(payload.passcode) < 8:
+    if len(payload.passcode) < settings.min_passcode_length:
         raise HTTPException(
             status_code=400,
-            detail="Passcode must be at least 8 characters long.",
+            detail=f"Passcode must be at least {settings.min_passcode_length} characters long.",
         )
 
     crew_id = full_name.lower().replace(" ", "-")
@@ -448,3 +455,14 @@ def reset_session() -> Dict[str, Any]:
         "segments_count": len(show_database["segments"]),
         "looks_count": len(show_database["looks"]),
     }
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(
+        "main:app",
+        host=settings.host,
+        port=settings.port,
+        reload=settings.debug,
+    )

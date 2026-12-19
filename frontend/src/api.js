@@ -1,12 +1,14 @@
 import { mockApi } from "./mockBackend";
 
 const API_BASE = import.meta.env.VITE_API_BASE || "";
+const ENABLE_LOCAL_FALLBACK =
+  import.meta.env.VITE_ENABLE_LOCAL_FALLBACK !== "false";
 const FALLBACK_STATUSES = new Set([404, 405, 500, 502, 503, 504]);
 
 let useLocalFallback = false;
 
 async function request(path, options = {}, fallbackFn) {
-  if (useLocalFallback && fallbackFn) {
+  if (ENABLE_LOCAL_FALLBACK && useLocalFallback && fallbackFn) {
     return fallbackFn();
   }
 
@@ -20,7 +22,7 @@ async function request(path, options = {}, fallbackFn) {
       ...options,
     });
   } catch (err) {
-    if (!API_BASE && fallbackFn) {
+    if (ENABLE_LOCAL_FALLBACK && !API_BASE && fallbackFn) {
       useLocalFallback = true;
       return fallbackFn();
     }
@@ -30,7 +32,13 @@ async function request(path, options = {}, fallbackFn) {
   const contentType = res.headers.get("content-type") || "";
   const isJson = contentType.includes("application/json");
 
-  if (!isJson && !API_BASE && FALLBACK_STATUSES.has(res.status) && fallbackFn) {
+  if (
+    ENABLE_LOCAL_FALLBACK &&
+    !isJson &&
+    !API_BASE &&
+    FALLBACK_STATUSES.has(res.status) &&
+    fallbackFn
+  ) {
     useLocalFallback = true;
     return fallbackFn();
   }
